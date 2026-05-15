@@ -2,13 +2,15 @@
 
 ## Feature
 
-- Name: Reusable AI Development Harness
+- Name: Thai Lucky Color / AI Development Harness
 - Owner: User with AI agent support
-- Status: Initial reusable template
+- Status: Local MVP
 
 ## Purpose
 
-This harness standardizes how Cursor, Claude Code, and Codex work together on software projects.
+This project keeps the AI development harness and adds the Thai Lucky Color local MVP.
+
+The harness standardizes how Cursor, Claude Code, and Codex work together on software projects.
 
 It provides:
 
@@ -22,11 +24,21 @@ It provides:
 - task history records
 - Git and secret safety rules
 
+The Thai Lucky Color MVP provides:
+
+- iPhone-friendly birth date input split into year, month, and day
+- birth weekday calculation
+- Thai lucky color result
+- daily fortune scores displayed as 0-100% bars
+- lucky food, item, action, and advice
+- iPhone-friendly card UI
+- dummy premium, social, emoji, and translation-chat sections
+
 ## API / Interface
 
-This harness does not expose a web API by default.
+This project does not expose a web API by default.
 
-The main interfaces are files and terminal commands.
+The main interfaces are a local static web app, files, and terminal commands.
 
 ### Inputs
 
@@ -58,6 +70,7 @@ Terminal commands:
 Expected outputs:
 
 - updated project files
+- local Thai Lucky Color web page
 - implementation plans
 - review notes
 - verification results
@@ -97,12 +110,13 @@ Expected handling:
 
 ### Initial
 
-The project contains the harness structure:
+The project contains the harness structure and local app structure:
 
 - `AGENTS.md`
 - `CLAUDE.md`
 - `TASK.md`
 - `README.md`
+- `app/`
 - `.cursor/rules/`
 - `docs/`
 - `prompts/`

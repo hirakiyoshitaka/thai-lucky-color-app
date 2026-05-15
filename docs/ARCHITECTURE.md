@@ -2,10 +2,10 @@
 
 ## System overview
 
-This repository is a reusable local AI development harness.
+This repository is a reusable local AI development harness plus the Thai Lucky Color local MVP.
 
-It is not a full application by itself.  
-It is a standard workspace structure that helps the user run AI-assisted development safely with Cursor, Claude Code, and Codex.
+The harness remains the standard workspace structure that helps the user run AI-assisted development safely with Cursor, Claude Code, and Codex.
+The MVP app is a lightweight static web app that runs locally without external APIs, login, DB, or payment integration.
 
 The harness provides:
 
@@ -18,6 +18,13 @@ The harness provides:
 - documentation
 - task history records
 - safety rules for secrets, Git, and existing flows
+
+The Thai Lucky Color MVP provides:
+
+- `app/index.html`: iPhone-friendly app shell and UI sections
+- `app/styles.css`: responsive visual design
+- `app/app.js`: local fortune logic, split birth date validation, weekday calculation, dummy translation preview
+- `app/manifest.webmanifest`: PWA-ready metadata
 
 ## Major components
 
@@ -98,6 +105,11 @@ Responsibilities:
 - start the project
 - create snapshots
 - reduce repeated manual work
+
+Current app-specific behavior:
+
+- `scripts/run.sh` starts a local Python static server for `app/`
+- `scripts/test.sh` checks harness files and Thai Lucky Color MVP files
 
 ### AI history layer
 

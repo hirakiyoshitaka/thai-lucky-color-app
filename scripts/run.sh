@@ -2,52 +2,27 @@
 set -euo pipefail
 
 echo "====================================="
-echo "[run] AI Development Harness"
+echo "[run] Thai Lucky Color MVP"
 echo "====================================="
 echo ""
 
-echo "[run] This repository is a reusable AI development harness."
-echo "[run] It is not a standalone app by default."
-echo ""
-
-echo "[run] Standard workflow:"
-echo "  1. Open this folder in Cursor"
-echo "  2. Edit TASK.md"
-echo "  3. Run: bash scripts/doctor.sh"
-echo "  4. Run: bash scripts/test.sh"
-echo "  5. Start Claude Code: claude"
-echo "  6. Review with Codex: codex"
-echo "  7. Commit and push when ready"
-echo ""
-
-echo "[run] Useful commands:"
-echo "  git status"
-echo "  git diff --stat"
-echo "  bash scripts/doctor.sh"
-echo "  bash scripts/test.sh"
-echo "  bash scripts/snapshot.sh"
-echo ""
-
-if [[ -f "package.json" ]]; then
-  echo "[run] package.json found."
-  echo "[run] If this is a Node project, you may run:"
-  echo "  npm install"
-  echo "  npm run dev"
-  echo ""
+if [[ ! -f "app/index.html" ]]; then
+  echo "[run] app/index.html not found"
+  echo "[run] run this command from the project root"
+  exit 1
 fi
 
-if [[ -f "app.py" ]]; then
-  echo "[run] app.py found."
-  echo "[run] If this is a Streamlit project, you may run:"
-  echo "  streamlit run app.py"
-  echo ""
+if ! command -v python3 >/dev/null 2>&1; then
+  echo "[run] python3 is required to start the local web server"
+  exit 1
 fi
 
-if [[ -f "main.py" ]]; then
-  echo "[run] main.py found."
-  echo "[run] If this is a Python project, you may run:"
-  echo "  python3 main.py"
-  echo ""
-fi
+PORT="${PORT:-8000}"
 
-echo "[run] done"
+echo "[run] starting local server"
+echo "[run] URL: http://localhost:${PORT}"
+echo "[run] iPhone on same Wi-Fi: use this Mac's local IP with port ${PORT}"
+echo "[run] stop with Ctrl+C"
+echo ""
+
+python3 -m http.server "${PORT}" --directory app

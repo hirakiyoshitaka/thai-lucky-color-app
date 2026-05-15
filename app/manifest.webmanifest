@@ -1,0 +1,11 @@
+{
+  "name": "Thai Lucky Color｜タイラッキーカラー占い",
+  "short_name": "タイ色占い",
+  "description": "生年月日から曜日カラーと今日の運勢を診断するローカルMVP。",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fff7fb",
+  "theme_color": "#f8a9c4",
+  "orientation": "portrait-primary",
+  "icons": []
+}

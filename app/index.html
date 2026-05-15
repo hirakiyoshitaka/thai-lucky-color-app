@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f8a9c4">
+    <meta name="description" content="Thai Lucky Color｜タイラッキーカラー占いのローカルMVP。">
+    <title>Thai Lucky Color｜タイラッキーカラー占い</title>
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero" aria-labelledby="app-title">
+        <div class="hero-copy">
+          <p class="eyebrow">今日の運勢をパッと診断</p>
+          <h1 id="app-title">Thai Lucky Color</h1>
+          <p class="hero-subtitle">タイラッキーカラー占い</p>
+          <p class="hero-text">生年月日からあなたの曜日カラーと今日の運勢を診断します。</p>
+        </div>
+        <div class="hero-orbit" aria-hidden="true">
+          <span class="sun-chip">今日のあなた</span>
+          <span class="color-dot dot-pink"></span>
+          <span class="color-dot dot-mint"></span>
+          <span class="color-dot dot-blue"></span>
+        </div>
+      </section>
+
+      <section class="card input-card" aria-labelledby="birth-form-title">
+        <div>
+          <p class="section-kicker">まずはここから</p>
+          <h2 id="birth-form-title">生年月日を入力</h2>
+          <p class="section-lead">今日のあなたにぴったりのラッキーカラーを見つけます。</p>
+        </div>
+        <form id="fortune-form" class="birth-form" novalidate>
+          <fieldset class="birth-fieldset">
+            <legend>生年月日を入力</legend>
+            <p class="input-example">例：1968 / 8 / 12</p>
+            <div class="birth-parts" aria-describedby="birth-error">
+              <label for="birth-year">
+                <span>西暦</span>
+                <input id="birth-year" name="birthYear" type="number" inputmode="numeric" pattern="[0-9]*" min="1900" max="2100" placeholder="1968" autocomplete="bday-year" required>
+              </label>
+              <label for="birth-month">
+                <span>月</span>
+                <input id="birth-month" name="birthMonth" type="number" inputmode="numeric" pattern="[0-9]*" min="1" max="12" placeholder="8" autocomplete="bday-month" required>
+              </label>
+              <label for="birth-day">
+                <span>日</span>
+                <input id="birth-day" name="birthDay" type="number" inputmode="numeric" pattern="[0-9]*" min="1" max="31" placeholder="12" autocomplete="bday-day" required>
+              </label>
+            </div>
+            <p class="mini-note">直接入力でも占えます</p>
+          </fieldset>
+          <label class="calendar-label" for="birth-date">
+            カレンダーで選ぶ
+            <input id="birth-date" name="birthDate" type="date">
+          </label>
+          <p class="form-error" id="birth-error" role="alert"></p>
+          <button type="submit" class="submit-button">占う</button>
+        </form>
+      </section>
+
+      <section class="share-card" id="result-card" aria-live="polite">
+        <div class="card-sparkle" aria-hidden="true">✦</div>
+        <div class="result-header">
+          <div>
+            <p class="section-kicker">あなたのラッキーカラー</p>
+            <h2 id="weekday-name">金曜日生まれ</h2>
+          </div>
+          <div class="score-badge">
+            <span id="overall-score">92</span>
+            <small>総合運</small>
+          </div>
+        </div>
+        <div class="lucky-color-panel" id="color-panel">
+          <span id="color-emoji" class="color-emoji">💙</span>
+          <div>
+            <p>あなたのラッキーカラー</p>
+            <h3 id="lucky-color">スカイブルー</h3>
+            <span id="color-meaning">やさしい魅力と新しい流れを呼び込む色</span>
+          </div>
+        </div>
+        <p class="advice" id="daily-advice">明るい色をひとつ身につけて、午前中にやさしい言葉を送ってみて。</p>
+      </section>
+
+      <section class="grid-two">
+        <article class="card fortune-card">
+          <p class="section-kicker">今日の運勢</p>
+          <h2 id="overall-title">ふんわり前向きな日</h2>
+          <p id="overall-text">ラッキーカラーで、今日を少し前向きに過ごせそうです。</p>
+        </article>
+        <article class="card mood-card">
+          <p class="section-kicker">今日の気分</p>
+          <h2>気分を絵文字で送る</h2>
+          <div class="emoji-row" id="emoji-row" aria-label="絵文字リアクション">
+            <button type="button" data-mood="きらきら">✨</button>
+            <button type="button" data-mood="ときめき">💖</button>
+            <button type="button" data-mood="リラックス">🌿</button>
+            <button type="button" data-mood="やる気">🔥</button>
+          </div>
+          <p class="mini-note" id="emoji-note">今日の気分は、きらきら。</p>
+        </article>
+      </section>
+
+      <section class="card chart-card" aria-labelledby="chart-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">運勢バランス</p>
+            <h2 id="chart-title">今日の運勢バランス</h2>
+          </div>
+          <span class="pill">MVP</span>
+        </div>
+        <div class="bar-chart" id="bar-chart"></div>
+      </section>
+
+      <section class="grid-two">
+        <article class="card lucky-detail">
+          <span class="detail-icon">🍜</span>
+          <p>ラッキーフード</p>
+          <h2 id="lucky-food">マンゴースティッキーライス</h2>
+        </article>
+        <article class="card lucky-detail">
+          <span class="detail-icon">🧿</span>
+          <p>ラッキーアイテム</p>
+          <h2 id="lucky-item">ブルーのお守り</h2>
+        </article>
+        <article class="card lucky-detail">
+          <span class="detail-icon">🪄</span>
+          <p>開運アクション</p>
+          <h2 id="lucky-action">スマホ画面をきれいにする</h2>
+        </article>
+        <article class="card lucky-detail">
+          <span class="detail-icon">💬</span>
+          <p>ひとことアドバイス</p>
+          <h2 id="one-line">小さなお誘いには、少し前向きに返事してみて。</h2>
+        </article>
+      </section>
+
+      <section class="card community-card" aria-labelledby="community-title">
+        <p class="section-kicker">カラーコミュニティ</p>
+        <h2 id="community-title">同じカラーの仲間</h2>
+        <p class="section-lead">ラッキーカラーで友達とつながろう。相性のよい色もチェックできます。</p>
+        <div class="community-stats">
+          <div><strong id="same-color-count">128</strong><span>同じカラー</span></div>
+          <div><strong id="match-color">ピンク</strong><span>相性のよい色</span></div>
+          <div><strong>32</strong><span>つながる国</span></div>
+        </div>
+      </section>
+
+      <section class="card chat-card" aria-labelledby="chat-title">
+        <p class="section-kicker">世界とつながるカラー占い</p>
+        <h2 id="chat-title">翻訳チャット</h2>
+        <p class="section-lead">日本語で送ると、相手の言語で伝わるプレビューです。</p>
+        <div class="language-grid">
+          <label>自分の言語
+            <select id="source-language">
+              <option value="ja">日本語</option>
+              <option value="en">英語</option>
+              <option value="th">タイ語</option>
+              <option value="ko">韓国語</option>
+            </select>
+          </label>
+          <label>相手の言語
+            <select id="target-language">
+              <option value="en">英語</option>
+              <option value="ja">日本語</option>
+              <option value="th">タイ語</option>
+              <option value="ko">韓国語</option>
+            </select>
+          </label>
+        </div>
+        <label for="chat-message" class="message-label">メッセージ</label>
+        <textarea id="chat-message" rows="3">今日のカラー同じだね</textarea>
+        <div class="translation-box">
+          <span>翻訳プレビュー</span>
+          <p id="translation-preview">We have the same lucky color today.</p>
+        </div>
+        <p class="mini-note">この機能は今後アップデート予定です。</p>
+        <div class="quick-messages">
+          <button type="button">今日のカラー同じだね</button>
+          <button type="button">開運アクション一緒にやろう</button>
+          <button type="button">今日の運勢カードかわいい</button>
+        </div>
+      </section>
+
+      <section class="grid-two">
+        <article class="card premium-card">
+          <p class="section-kicker">プレミアム機能</p>
+          <h2>もっと詳しい運勢を見る</h2>
+          <ul>
+            <li>7日間の運勢カレンダー</li>
+            <li>恋愛相性診断</li>
+            <li>無制限の翻訳チャット</li>
+          </ul>
+          <button type="button" class="ghost-button">近日公開</button>
+        </article>
+        <article class="card share-actions">
+          <p class="section-kicker">シェア</p>
+          <h2>今日の運勢をシェア</h2>
+          <button type="button">今日のカードを保存</button>
+          <button type="button">LINEで送る</button>
+          <button type="button">Xでシェア</button>
+          <button type="button">Instagram用に保存</button>
+        </article>
+      </section>
+    </main>
+    <script src="./app.js"></script>
+  </body>
+</html>
