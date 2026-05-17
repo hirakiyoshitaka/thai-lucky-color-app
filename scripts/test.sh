@@ -73,8 +73,14 @@ checks=(
   "直接入力でも占えます:app/index.html"
   "世界とつながるカラー占い:app/index.html"
   "プレミアム機能:app/index.html"
+  "もっと詳しい運勢を見る:app/index.html"
+  "7日間運勢カレンダー:app/index.html"
+  "占星占い:app/index.html"
   "今日の運勢をシェア:app/index.html"
   "weekdayProfiles:app/app.js"
+  "zodiacSigns:app/app.js"
+  "openedDate:app/app.js"
+  "renderDetailedFortune:app/app.js"
   "renderFortune:app/app.js"
   "生年月日を正しく入力してください:app/app.js"
   'bar-value">${score}%:app/app.js'
@@ -82,6 +88,8 @@ checks=(
   "translations:app/app.js"
   "app-shell:app/styles.css"
   "birth-parts:app/styles.css"
+  "premium-insights:app/styles.css"
+  "calendar-day:app/styles.css"
   "min-width: 8px:app/styles.css"
   "lavender:app/styles.css"
 )

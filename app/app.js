@@ -121,6 +121,35 @@ const languageNames = {
   ko: "韓国語"
 };
 
+const openedDate = new Date();
+openedDate.setHours(12, 0, 0, 0);
+
+const zodiacSigns = [
+  { name: "牡羊座", start: [3, 21], element: "火", theme: "直感のスイッチが入り、思い切った一歩に追い風が吹きます。" },
+  { name: "牡牛座", start: [4, 20], element: "地", theme: "五感を満たす選択が、心とお金の流れを落ち着かせます。" },
+  { name: "双子座", start: [5, 21], element: "風", theme: "会話と情報整理から、運気を軽く動かせる日です。" },
+  { name: "蟹座", start: [6, 22], element: "水", theme: "身近な人へのやさしさが、自分の安心感にも戻ってきます。" },
+  { name: "獅子座", start: [7, 23], element: "火", theme: "自分らしい表現が注目され、魅力が伝わりやすくなります。" },
+  { name: "乙女座", start: [8, 23], element: "地", theme: "小さな調整と丁寧な準備が、大きな安心につながります。" },
+  { name: "天秤座", start: [9, 23], element: "風", theme: "人とのバランスを整えるほど、うれしい誘いが増えます。" },
+  { name: "蠍座", start: [10, 24], element: "水", theme: "本音を静かに見つめることで、深い納得に近づけます。" },
+  { name: "射手座", start: [11, 23], element: "火", theme: "遠くの情報や新しい学びが、運気の扉を開きます。" },
+  { name: "山羊座", start: [12, 22], element: "地", theme: "積み重ねてきた努力に、現実的な手応えが出やすい日です。" },
+  { name: "水瓶座", start: [1, 20], element: "風", theme: "いつもと違う発想が、停滞していた空気を変えてくれます。" },
+  { name: "魚座", start: [2, 19], element: "水", theme: "感性を信じるほど、やさしい偶然を受け取りやすくなります。" }
+];
+
+const moonPhases = ["新月の種まき", "三日月の準備", "上弦の決断", "満月の実り", "下弦の整理", "月の休息"];
+const starAspects = ["金星", "水星", "火星", "木星", "土星", "月"];
+const astroFocuses = [
+  "恋愛は聞き役に回ると距離が縮まります。",
+  "仕事は優先順位を3つに絞ると進みます。",
+  "金運は小さな見直しで無駄を減らせます。",
+  "健康運は睡眠と水分補給を整えるほど安定します。",
+  "対人運は短い連絡にあたたかさを乗せると吉。",
+  "学び運はメモを残すほどあとで役立ちます。"
+];
+
 const elements = {
   form: document.querySelector("#fortune-form"),
   birthDate: document.querySelector("#birth-date"),
@@ -148,7 +177,9 @@ const elements = {
   sourceLanguage: document.querySelector("#source-language"),
   targetLanguage: document.querySelector("#target-language"),
   chatMessage: document.querySelector("#chat-message"),
-  translationPreview: document.querySelector("#translation-preview")
+  translationPreview: document.querySelector("#translation-preview"),
+  premiumInsights: document.querySelector("#premium-insights"),
+  astroCalendarList: document.querySelector("#astro-calendar-list")
 };
 
 function dateKey(date) {
@@ -161,6 +192,30 @@ function seededScore(seed, offset) {
 
 function pick(list, seed, offset) {
   return list[(seed + offset) % list.length];
+}
+
+function addDays(date, days) {
+  const next = new Date(date);
+  next.setDate(next.getDate() + days);
+  next.setHours(12, 0, 0, 0);
+  return next;
+}
+
+function formatCalendarDate(date) {
+  return `${date.getMonth() + 1}/${date.getDate()}`;
+}
+
+function getZodiacSign(date) {
+  const month = date.getMonth() + 1;
+  const day = date.getDate();
+  let current = zodiacSigns[9];
+  zodiacSigns.forEach((sign) => {
+    const [startMonth, startDay] = sign.start;
+    if (month > startMonth || (month === startMonth && day >= startDay)) {
+      current = sign;
+    }
+  });
+  return current;
 }
 
 function getWednesdayProfile(date) {
@@ -216,6 +271,67 @@ function renderChart(scores) {
     .join("");
 }
 
+function buildAstroDay(date, offset, profile) {
+  const seed = dateKey(date);
+  const sign = getZodiacSign(date);
+  const phase = pick(moonPhases, seed, offset);
+  const planet = pick(starAspects, seed, offset + 2);
+  const focus = pick(astroFocuses, seed, offset + 4);
+  const score = seededScore(seed, offset + 6);
+  return {
+    date,
+    sign,
+    phase,
+    planet,
+    focus,
+    score,
+    title: `${planet}と${sign.name}の流れ`,
+    text: `${sign.theme}${profile.color}をどこかに足すと、${phase}の力を受け取りやすくなります。`
+  };
+}
+
+function renderDetailedFortune(profile) {
+  const todayAstro = buildAstroDay(openedDate, 0, profile);
+  elements.premiumInsights.innerHTML = `
+    <div class="insight-card">
+      <span>星座テーマ</span>
+      <strong>${todayAstro.sign.name}・${todayAstro.sign.element}のエレメント</strong>
+      <p>${todayAstro.sign.theme}</p>
+    </div>
+    <div class="insight-card">
+      <span>今日の星まわり</span>
+      <strong>${todayAstro.title}</strong>
+      <p>${todayAstro.focus}</p>
+    </div>
+    <div class="insight-card">
+      <span>深掘りアドバイス</span>
+      <strong>${profile.color}で整える</strong>
+      <p>朝は予定を軽く整理し、午後は人とのやり取りを丁寧に。夜は明日の準備をひとつだけ済ませると運勢が安定します。</p>
+    </div>
+  `;
+
+  elements.astroCalendarList.innerHTML = Array.from({ length: 7 }, (_, index) => {
+    const calendarDate = addDays(openedDate, index);
+    const astro = buildAstroDay(calendarDate, index, profile);
+    return `
+      <article class="calendar-day">
+        <div class="calendar-date">
+          <strong>${formatCalendarDate(calendarDate)}</strong>
+          <span>${index === 0 ? "今日" : `${index + 1}日目`}</span>
+        </div>
+        <div class="calendar-body">
+          <h3>${astro.title}</h3>
+          <p>${astro.text}</p>
+          <div class="calendar-meta">
+            <span>${astro.phase}</span>
+            <span>${astro.score}%</span>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
 function renderFortune(date) {
   const fortune = buildFortune(date);
   const { profile, scores } = fortune;
@@ -236,6 +352,7 @@ function renderFortune(date) {
   elements.sameColorCount.textContent = fortune.count;
   elements.matchColor.textContent = profile.match;
   renderChart(scores);
+  renderDetailedFortune(profile);
 }
 
 function updateTranslation() {

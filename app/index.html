@@ -185,15 +185,18 @@
       </section>
 
       <section class="grid-two">
-        <article class="card premium-card">
+        <article class="card premium-card" aria-labelledby="premium-title">
           <p class="section-kicker">プレミアム機能</p>
-          <h2>もっと詳しい運勢を見る</h2>
-          <ul>
-            <li>7日間の運勢カレンダー</li>
-            <li>恋愛相性診断</li>
-            <li>無制限の翻訳チャット</li>
-          </ul>
-          <button type="button" class="ghost-button">近日公開</button>
+          <h2 id="premium-title">もっと詳しい運勢を見る</h2>
+          <p class="section-lead">占星占いの流れで、今日から7日分の運勢を深く読み解きます。</p>
+          <div class="premium-insights" id="premium-insights"></div>
+          <div class="astro-calendar" aria-labelledby="astro-calendar-title">
+            <div class="mini-heading">
+              <span>7日間運勢カレンダー</span>
+              <strong id="astro-calendar-title">占星占い</strong>
+            </div>
+            <div class="calendar-list" id="astro-calendar-list"></div>
+          </div>
         </article>
         <article class="card share-actions">
           <p class="section-kicker">シェア</p>

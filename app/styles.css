@@ -670,32 +670,131 @@ textarea {
 }
 
 .premium-card {
+  grid-column: 1 / -1;
   color: #4f3550;
   background:
     linear-gradient(160deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.28)),
     linear-gradient(135deg, #f8d8ff, #d9c7ff 48%, #cfeaff);
 }
 
-.premium-card .section-kicker,
-.premium-card li {
+.premium-card .section-kicker {
   color: rgba(79, 53, 80, 0.78);
 }
 
-.premium-card ul {
-  margin: 14px 0;
-  padding-left: 18px;
-  line-height: 1.75;
+.premium-insights {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
 }
 
-.ghost-button {
-  width: 100%;
-  color: #7b4b70;
-  background: rgba(255, 255, 255, 0.52);
+.insight-card,
+.calendar-day {
   border: 1px solid rgba(255, 255, 255, 0.68);
+  border-radius: 18px;
   box-shadow: none;
+  background: rgba(255, 255, 255, 0.54);
+}
+
+.insight-card {
+  padding: 13px;
+}
+
+.insight-card span,
+.mini-heading span,
+.calendar-date span,
+.calendar-meta span {
+  color: rgba(79, 53, 80, 0.7);
+  font-size: 12px;
+  font-weight: 950;
+}
+
+.insight-card strong,
+.mini-heading strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.insight-card p {
+  margin: 8px 0 0;
+  color: rgba(79, 53, 80, 0.78);
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.55;
+}
+
+.astro-calendar {
+  margin-top: 16px;
+}
+
+.mini-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.calendar-list {
+  display: grid;
+  gap: 10px;
+}
+
+.calendar-day {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  gap: 11px;
+  padding: 12px;
+  min-width: 0;
+}
+
+.calendar-date {
+  display: grid;
+  align-content: start;
+  gap: 3px;
+  min-width: 0;
+}
+
+.calendar-date strong {
+  font-size: 18px;
+  line-height: 1.1;
+}
+
+.calendar-body {
+  min-width: 0;
+}
+
+.calendar-body h3 {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.calendar-body p {
+  margin: 6px 0 0;
+  color: rgba(79, 53, 80, 0.76);
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.52;
+}
+
+.calendar-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 9px;
+}
+
+.calendar-meta span {
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.62);
+  white-space: nowrap;
 }
 
 .share-actions {
+  grid-column: 1 / -1;
   display: grid;
   gap: 10px;
   background:

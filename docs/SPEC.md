@@ -31,8 +31,10 @@ The Thai Lucky Color MVP provides:
 - Thai lucky color result
 - daily fortune scores displayed as 0-100% bars
 - lucky food, item, action, and advice
+- detailed astrology-style fortune insights
+- 7-day fortune calendar generated from the day the app is opened
 - iPhone-friendly card UI
-- dummy premium, social, emoji, and translation-chat sections
+- social, emoji, and translation-chat sections
 
 ## API / Interface
 
